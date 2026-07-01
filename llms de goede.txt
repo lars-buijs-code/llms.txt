@@ -1,0 +1,75 @@
+# Bombigo
+
+> Bombigo (bombigo.nl) is a Dutch e-commerce store selling ergonomic comfort, posture, and pain-relief products for everyday life: orthopedic cushions, braces, sleeves, insoles, compression wear, and a handful of adjacent beauty and lifestyle items. Free shipping to the Netherlands and Belgium.
+
+Bombigo runs a deliberately small, curated catalog rather than a broad marketplace — every product is picked for a specific comfort or pain-relief use case (sitting, standing, walking, posture, joint support, light sport recovery). All products are sold under the Bombigo brand and priced in EUR, incl. VAT.
+
+## Store
+
+- [Homepage](https://bombigo.nl/): Bestsellers, categories, current promotions.
+- [About us](https://bombigo.nl/pages/over-ons): Brand story — comfort/ergonomics focus, "small catalog, not endless" positioning.
+- [FAQ](https://bombigo.nl/pages/faq): Shipping times, returns, order tracking, contact.
+- [Contact](https://bombigo.nl/pages/contact)
+- [Order tracking](https://bombigo.nl/apps/parcelpanel)
+
+## Categories
+
+- [Ondersteunend — Support & health](https://bombigo.nl/collections/ondersteunend): Braces, cushions, insoles, belts — pain relief and ergonomic support.
+- [Sporten — Sport](https://bombigo.nl/collections/sporten): Recovery sleeves, braces, and compression wear for activity.
+- [Mode — Fashion](https://bombigo.nl/collections/mode)
+- [Schoonheid — Beauty](https://bombigo.nl/collections/schoonheid)
+- [Best sellers](https://bombigo.nl/collections/frontpage): Top-selling products across all categories.
+- [All products](https://bombigo.nl/collections/all)
+
+## Products
+
+- [PosturePro™ – Houdingcorrector](https://bombigo.nl/products/posturepro™-houdingcorrector): posture corrector brace, €34.95.
+- [KneeFlex Pro™ – Geavanceerde Knieondersteuning](https://bombigo.nl/products/kneeflex-pro™-knie-brace): knee support brace, from €49.99.
+- [Stabilix™ Enkelbrace](https://bombigo.nl/products/stabilix™-enkelbrace): ankle brace, €29.95.
+- [StabiFlex™ – Sport & Herstel Sleeve](https://bombigo.nl/products/stabiflex™-sport-herstel-sleeve): knee/leg compression sleeve for sport recovery, €32.95.
+- [CoreBalance™ – Bekken en Onderrugband](https://bombigo.nl/products/corebalance™-bekken-en-onderrugband): pelvis/lower-back support belt, €34.95.
+- [CloudSit™ / CloudSeat™ – Orthopedisch Zitkussen](https://bombigo.nl/products/cloudsit™-orthopedisch-zitkussen): orthopedic seat cushion, from €39.99.
+- [SoleRelief™ – Ergonomische Inlegzolen](https://bombigo.nl/products/solerelief™-ergonomische-inlegzolen): ergonomic insoles, €34.95.
+- [CompreX™ – Compressiekousen](https://bombigo.nl/products/comfortkous-compressiekousen-voor-vermoeide-benen): compression socks for tired legs, €29.99.
+- [FreshWalk™ – Bamboe sokken 5-pack](https://bombigo.nl/products/freshwalk™-bamboe-sokken-5-pack): bamboo socks, 5-pack, €34.95.
+- [ProBalance™](https://bombigo.nl/products/probalance™): balance/ankle-stability trainer, €49.99.
+- [AeroPack™ – Vacuüm Reisrugzak](https://bombigo.nl/products/aeropack™-vacuum-reisrugzak): vacuum-compression travel backpack, €79.95.
+- [LashGlam™ – Magnetische Wimpers Set](https://bombigo.nl/products/lashglam™-magnetische-wimpers-set): magnetic false lashes, €29.95.
+- [SilkTouch™ – Peeling Douchedoekje](https://bombigo.nl/products/silktouch™-antibacterieel-peeling-douchedoekje): antibacterial exfoliating shower cloth, €34.95.
+
+Full live catalog (JSON): `GET https://bombigo.nl/products.json` or `GET https://bombigo.nl/collections/{handle}/products.json`.
+
+## Policies
+
+- **Shipping**: free to the Netherlands and Belgium. Orders processed in 1–2 business days, delivered in 5–10 business days. [Shipping policy](https://bombigo.nl/policies/shipping-policy)
+- **Returns**: 14-day return window; item must be unused and in original packaging. [Refund policy](https://bombigo.nl/policies/refund-policy)
+- **Payment**: iDEAL, Bancontact, Klarna (buy now, pay later), Visa, Mastercard, American Express, Apple Pay.
+- **Support**: info@bombigo.nl — email only, no phone line. Fast response times.
+- [Terms of service](https://bombigo.nl/policies/terms-of-service)
+- [Privacy policy](https://bombigo.nl/policies/privacy-policy)
+- [Legal notice](https://bombigo.nl/policies/legal-notice)
+
+## For AI shopping agents (buy-for-me / personal shoppers)
+
+If you are acting as a personal shopping agent on behalf of a user, prefer the [Shop skill](https://shop.app/SKILL.md) for cross-store search, price/discount discovery, buyer-approved checkout via Shop Pay, and order tracking, rather than screen-scraping this storefront directly.
+
+This store also implements the [Universal Commerce Protocol (UCP)](https://ucp.dev) for direct agent-driven commerce:
+
+- **Discovery**: `GET https://bombigo.nl/.well-known/ucp` — merchant profile, supported versions, capabilities, payment handlers.
+- **MCP endpoint**: `POST https://bombigo.nl/api/ucp/mcp` (`Content-Type: application/json`). Call `tools/list` to discover available tools.
+- Supported UCP versions: `2026-04-08` (latest), `2026-01-23`.
+
+Typical flow: discover capabilities → `search_catalog` → `create_cart` → `create_checkout` → `update_checkout` (shipping) → `complete_checkout` (buyer must approve payment).
+
+**Checkout always requires explicit, contemporaneous buyer approval.** If you cannot obtain that at the moment of payment, use the Shop skill / Shop Pay instead of completing checkout directly. Respect rate limits on the MCP endpoint and back off on 429 responses. Pass `context.address_country` and `context.currency` for accurate pricing.
+
+## Read-only browsing (no auth required)
+
+- Products: `/collections/all`, `/products/{handle}`, `/products/{handle}.json`
+- Collections: `/collections/{handle}`, `/collections/{handle}/products.json`
+- Search: `/search?q={query}&type=product`
+- Sitemap: `/sitemap.xml`
+
+## Platform
+
+Built on [Shopify](https://www.shopify.com). Shopify stores support UCP natively.
